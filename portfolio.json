@@ -33,7 +33,10 @@
           "category": "Crypto",
           "weightPct": 16.78,
           "unrealizedReturnPct": -0.54,
-          "avgBuyPrice": null
+          "avgBuyPrice": 867299853,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "BTC",
+          "avgBuyEstimated": true
         },
         {
           "symbol": "GOLD",
