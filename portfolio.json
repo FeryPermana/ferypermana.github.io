@@ -6,7 +6,7 @@
   "snapshots": [
     {
       "date": "2026-12-20",
-      "time": "17:35",
+      "time": "17:42",
       "investedUnrealizedReturnPct": -7.28,
       "timeWeightedReturnPct": null,
       "assets": [
@@ -26,7 +26,7 @@
           "symbol": "BTC",
           "category": "Crypto",
           "weightPct": 16.78,
-          "unrealizedReturnPct": -0.52
+          "unrealizedReturnPct": -0.54
         },
         {
           "symbol": "GOLD",
@@ -40,7 +40,11 @@
           "weightPct": 5.05,
           "unrealizedReturnPct": null
         }
-      ]
+      ],
+      "sourceTimes": {
+        "stocksAndGold": "17:35",
+        "crypto": "17:42"
+      }
     }
   ]
 }
