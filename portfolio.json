@@ -43,7 +43,10 @@
           "category": "Gold",
           "weightPct": 18.4,
           "unrealizedReturnPct": -20.57,
-          "avgBuyPrice": null
+          "avgBuyPrice": 2745744,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "gram",
+          "avgBuyEstimated": true
         },
         {
           "symbol": "CASH",
