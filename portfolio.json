@@ -61,5 +61,30 @@
       }
     }
   ],
-  "dailyFloatingBaselines": []
+  "dailyFloatingBaselines": [
+    {
+      "date": "2026-12-21",
+      "sourceDate": "2026-12-20",
+      "sourceTime": "17:42",
+      "investedUnrealizedReturnPct": -7.28,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "unrealizedReturnPct": -3.58
+        },
+        {
+          "symbol": "CLEO",
+          "unrealizedReturnPct": -9.65
+        },
+        {
+          "symbol": "BTC",
+          "unrealizedReturnPct": -0.54
+        },
+        {
+          "symbol": "GOLD",
+          "unrealizedReturnPct": -20.57
+        }
+      ]
+    }
+  ]
 }
