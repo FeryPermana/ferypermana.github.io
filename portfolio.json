@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "trackingStarted": "2026-12-20",
+  "currency": "IDR",
+  "timezone": "Asia/Jakarta",
+  "snapshots": [
+    {
+      "date": "2026-12-20",
+      "time": "17:35",
+      "investedUnrealizedReturnPct": -7.28,
+      "timeWeightedReturnPct": null,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "category": "Stock",
+          "weightPct": 54.41,
+          "unrealizedReturnPct": -3.58
+        },
+        {
+          "symbol": "CLEO",
+          "category": "Stock",
+          "weightPct": 5.36,
+          "unrealizedReturnPct": -9.65
+        },
+        {
+          "symbol": "BTC",
+          "category": "Crypto",
+          "weightPct": 16.78,
+          "unrealizedReturnPct": -0.52
+        },
+        {
+          "symbol": "GOLD",
+          "category": "Gold",
+          "weightPct": 18.4,
+          "unrealizedReturnPct": -20.57
+        },
+        {
+          "symbol": "CASH",
+          "category": "Cash",
+          "weightPct": 5.05,
+          "unrealizedReturnPct": null
+        }
+      ]
+    }
+  ]
+}
