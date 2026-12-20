@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "trackingStarted": "2026-12-20",
   "currency": "IDR",
   "timezone": "Asia/Jakarta",
@@ -14,25 +14,33 @@
           "symbol": "BRIS",
           "category": "Stock",
           "weightPct": 54.41,
-          "unrealizedReturnPct": -3.58
+          "unrealizedReturnPct": -3.58,
+          "avgBuyPrice": 1115,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share"
         },
         {
           "symbol": "CLEO",
           "category": "Stock",
           "weightPct": 5.36,
-          "unrealizedReturnPct": -9.65
+          "unrealizedReturnPct": -9.65,
+          "avgBuyPrice": 352,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share"
         },
         {
           "symbol": "BTC",
           "category": "Crypto",
           "weightPct": 16.78,
-          "unrealizedReturnPct": -0.54
+          "unrealizedReturnPct": -0.54,
+          "avgBuyPrice": null
         },
         {
           "symbol": "GOLD",
           "category": "Gold",
           "weightPct": 18.4,
-          "unrealizedReturnPct": -20.57
+          "unrealizedReturnPct": -20.57,
+          "avgBuyPrice": null
         },
         {
           "symbol": "CASH",
@@ -46,5 +54,6 @@
         "crypto": "17:42"
       }
     }
-  ]
+  ],
+  "dailyFloatingBaselines": []
 }
