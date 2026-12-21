@@ -59,6 +59,64 @@
         "stocksAndGold": "17:35",
         "crypto": "17:42"
       }
+    },
+    {
+      "date": "2026-12-21",
+      "time": "21:18",
+      "investedUnrealizedReturnPct": -6.57,
+      "timeWeightedReturnPct": null,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "category": "Stock",
+          "weightPct": 55.27,
+          "unrealizedReturnPct": -1.34,
+          "avgBuyPrice": 1115,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share"
+        },
+        {
+          "symbol": "CLEO",
+          "category": "Stock",
+          "weightPct": 5.23,
+          "unrealizedReturnPct": -11.36,
+          "avgBuyPrice": 352,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share"
+        },
+        {
+          "symbol": "BTC",
+          "category": "Crypto",
+          "weightPct": 16.17,
+          "unrealizedReturnPct": -3.42,
+          "avgBuyPrice": 867299853,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "BTC",
+          "avgBuyEstimated": true
+        },
+        {
+          "symbol": "GOLD",
+          "category": "Gold",
+          "weightPct": 18.32,
+          "unrealizedReturnPct": -20.35,
+          "avgBuyPrice": 2745744,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "gram",
+          "avgBuyEstimated": true
+        },
+        {
+          "symbol": "CASH",
+          "category": "Cash",
+          "weightPct": 5.01,
+          "unrealizedReturnPct": null
+        }
+      ],
+      "sourceTimes": {
+        "stocksAndGold": "21:18",
+        "crypto": "21:18",
+        "cash": "21:18",
+        "goldAppReportedLastUpdated": "2026-09-27 18:04 WIB"
+      }
     }
   ],
   "dailyFloatingBaselines": [
