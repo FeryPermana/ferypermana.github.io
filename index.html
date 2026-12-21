@@ -578,11 +578,6 @@ body {
     }
 }
 
-/* Public portfolio directly below hero */
-.portfolio-home{margin-top:-48px;scroll-margin-top:32px;min-width:0}
-.public-portfolio-frame{display:block;max-width:100%;width:100%;border:0;background:transparent;min-height:200px}
-.portfolio-full-link:focus-visible{outline:2px solid #FACC15;outline-offset:4px}
-@media(max-width:640px){.portfolio-home{margin-top:-42px;scroll-margin-top:20px}.portfolio-full-link{width:100%}}
 </style>
 </head>
 
@@ -961,37 +956,11 @@ dan mencatat prosesnya.
 
 
 <div class="hero-cta flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-<a href="#portfolio" class="px-8 py-4 bg-gold text-black font-semibold rounded-xl btn-glow hover:scale-105 transition-all flex items-center justify-center gap-2"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i><span data-i18n="portfolio.cta">Investment Portfolio</span></a>
+<a href="portfolio.html" class="px-8 py-4 bg-gold text-black font-semibold rounded-xl btn-glow hover:scale-105 transition-all flex items-center justify-center gap-2"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i><span data-i18n="portfolio.cta">Investment Portfolio</span></a>
 <a href="https://github.com/FeryPermana" target="_blank" rel="noopener noreferrer" class="px-8 py-4 glass text-white font-semibold rounded-xl hover:text-gold transition-all flex items-center justify-center gap-2"><i data-lucide="github" class="w-5 h-5"></i>GitHub</a>
 <a href="https://www.linkedin.com/in/ferrypermana" target="_blank" rel="noopener noreferrer" class="px-8 py-4 glass text-white font-semibold rounded-xl hover:text-gold transition-all flex items-center justify-center gap-2"><i data-lucide="linkedin" class="w-5 h-5"></i>LinkedIn</a>
 </div>
 </section>
-
-<!-- PUBLIC INVESTMENT PORTFOLIO — immediately below the profile -->
-<section id="portfolio" class="portfolio-home w-full max-w-5xl mx-auto" aria-labelledby="portfolio-title">
-  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-    <div>
-      <p class="text-xs text-gold uppercase tracking-widest font-bold mb-3">Wolf of Nothing · Mission 2036</p>
-      <h3 id="portfolio-title" class="text-3xl md:text-4xl font-bold mb-3" data-i18n="portfolio.title">Investment Portfolio</h3>
-      <p class="text-gray-400 leading-relaxed" data-i18n="portfolio.description">Perjalanan investasi jangka panjang, alokasi portofolio, dan rekam jejak kinerja.</p>
-    </div>
-    <a href="portfolio.html" class="portfolio-full-link inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl glass text-gold font-semibold whitespace-nowrap"><i data-lucide="external-link" class="w-4 h-4"></i><span data-i18n="portfolio.open">Buka halaman lengkap</span></a>
-  </div>
-  <iframe id="public-portfolio-frame" src="portfolio.html?embed=1" title="Investment Portfolio Dashboard" class="public-portfolio-frame" width="100%" height="720"></iframe>
-</section>
-<script>
-(function(){
-  const frame=document.getElementById('public-portfolio-frame');
-  if(!frame)return;
-  window.addEventListener('message',function(e){
-    if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||e.data.type!=='investment-portfolio-height')return;
-    const height=Number(e.data.height);
-    if(Number.isFinite(height)&&height>0&&height<25000)frame.style.height=Math.ceil(height+8)+'px';
-  });
-})();
-</script>
-
-
 
 <!-- ==============================
      ABOUT
