@@ -347,6 +347,30 @@
           "unrealizedReturnPct": -20.17
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "sourceDate": "2026-12-23",
+      "sourceTime": "18:05",
+      "investedUnrealizedReturnPct": -8.18,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "unrealizedReturnPct": -5.83
+        },
+        {
+          "symbol": "CLEO",
+          "unrealizedReturnPct": -8.52
+        },
+        {
+          "symbol": "BTC",
+          "unrealizedReturnPct": 0.52
+        },
+        {
+          "symbol": "GOLD",
+          "unrealizedReturnPct": -20.17
+        }
+      ]
     }
   ]
 }
