@@ -543,7 +543,8 @@
       },
       "portfolioValueIdr": 592543,
       "investedCostBasisIdr": 606979.2,
-      "investedUnrealizedPnlIdr": -44376.2
+      "investedUnrealizedPnlIdr": -44376.2,
+      "investmentCashIdr": 29940
     }
   ],
   "dailyFloatingBaselines": [
