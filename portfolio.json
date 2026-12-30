@@ -696,6 +696,87 @@
       "investedUnrealizedPnlIdr": -46426,
       "investmentCashIdr": 3029940,
       "carriedCashDate": "2026-12-28"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "20:50",
+      "investedUnrealizedReturnPct": -5.95,
+      "timeWeightedReturnPct": null,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "category": "Stock",
+          "weightPct": 8.7896,
+          "unrealizedReturnPct": -5.38,
+          "avgBuyPrice": 1115,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share",
+          "valueIdr": 316500,
+          "unrealizedPnlIdr": -18000,
+          "priceIdr": 1055
+        },
+        {
+          "symbol": "CLEO",
+          "category": "Stock",
+          "weightPct": 0.972,
+          "unrealizedReturnPct": -0.57,
+          "avgBuyPrice": 352,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share",
+          "valueIdr": 35000,
+          "unrealizedPnlIdr": -200,
+          "priceIdr": 350
+        },
+        {
+          "symbol": "BTC",
+          "category": "Crypto",
+          "weightPct": 2.8893,
+          "unrealizedReturnPct": 4.04,
+          "avgBuyPrice": 867299853,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "BTC",
+          "avgBuyEstimated": true,
+          "valueIdr": 104037,
+          "unrealizedPnlIdr": 4045,
+          "priceIdr": null
+        },
+        {
+          "symbol": "GOLD",
+          "category": "Gold",
+          "weightPct": 3.2034,
+          "unrealizedReturnPct": -15.98,
+          "avgBuyPrice": 2745744,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "gram",
+          "avgBuyEstimated": true,
+          "valueIdr": 115350,
+          "unrealizedPnlIdr": -21937,
+          "priceIdr": 2307000
+        },
+        {
+          "symbol": "CASH",
+          "category": "Cash",
+          "weightPct": 84.1457,
+          "unrealizedReturnPct": null,
+          "valueIdr": 3029940,
+          "unrealizedPnlIdr": null,
+          "priceIdr": null
+        }
+      ],
+      "sourceTimes": {
+        "stocks": "20:50",
+        "BRIS": "20:50",
+        "CLEO": "20:50",
+        "crypto": "20:49",
+        "gold": "2026-12-30",
+        "cash": "2026-12-28 10:00–10:07 WIB + 2026-12-30 20:49 WIB"
+      },
+      "portfolioValueIdr": 3600827,
+      "investedCostBasisIdr": 606979,
+      "investedUnrealizedPnlIdr": -36092,
+      "investmentCashIdr": 3029940,
+      "carriedCashDate": "2026-12-28",
+      "goldPriceSource": "Harga acuan pemilik per gram, belum dikonfirmasi sebagai harga jual kembali"
     }
   ],
   "dailyFloatingBaselines": [
@@ -890,6 +971,31 @@
         {
           "symbol": "GOLD",
           "unrealizedReturnPct": -20.53
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "sourceDate": "2026-12-29",
+      "sourceTime": "22:17",
+      "investedUnrealizedReturnPct": -7.65,
+      "investedUnrealizedPnlIdr": -46426,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "unrealizedReturnPct": -5.82
+        },
+        {
+          "symbol": "CLEO",
+          "unrealizedReturnPct": -5.11
+        },
+        {
+          "symbol": "BTC",
+          "unrealizedReturnPct": 3.56
+        },
+        {
+          "symbol": "GOLD",
+          "unrealizedReturnPct": -20.9
         }
       ]
     }
