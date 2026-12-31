@@ -16,7 +16,7 @@ href="https://unpkg.com/aos@2.3.1/dist/aos.css"
 rel="stylesheet">
 
 <script>
-tailwind.config = {
+if(window.tailwind) tailwind.config = {
     theme: {
         extend: {
             colors: {
@@ -1836,9 +1836,10 @@ src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js">
    INIT
 ================================ */
 
-lucide.createIcons();
+window.lucide?.createIcons?.();
 
-AOS.init({
+if(!window.AOS) document.querySelectorAll('[data-aos]').forEach(el=>el.removeAttribute('data-aos'));
+window.AOS?.init?.({
     once: true,
     offset: 50,
     duration: 800,
@@ -2020,7 +2021,7 @@ const translations = {
 
 id: {
 
-'portfolio.cta': 'Investment Portfolio',
+'portfolio.cta': 'Portofolio Investasi',
 
 
 
@@ -2252,10 +2253,7 @@ function setLanguage(lang) {
     );
 
 
-    localStorage.setItem(
-        'preferredLanguage',
-        lang
-    );
+    try { localStorage.setItem('preferredLanguage',lang); } catch {}
 
 
     if (window.typedInstance) {
@@ -2265,7 +2263,10 @@ function setLanguage(lang) {
     }
 
 
-    window.typedInstance =
+    if (!window.Typed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.typedInstance = null;
+        document.getElementById('typed').textContent = typedStrings[lang][0];
+    } else window.typedInstance =
         new Typed(
             '#typed',
             {
@@ -2329,11 +2330,8 @@ document
 );
 
 
-const savedLanguage =
-    localStorage.getItem(
-        'preferredLanguage'
-    ) || 'id';
-
+let savedLanguage = 'id';
+try { if(localStorage.getItem('preferredLanguage')==='en') savedLanguage='en'; } catch {}
 
 setLanguage(savedLanguage);
 
@@ -2341,3 +2339,4 @@ setLanguage(savedLanguage);
 
 </body>
 </html>
+
