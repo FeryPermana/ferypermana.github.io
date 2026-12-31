@@ -1108,5 +1108,21 @@
         }
       ]
     }
-  ]
+  ],
+  "capitalFlows": [
+    {
+      "date": "2026-12-01",
+      "type": "DEPOSIT",
+      "amountIdr": 500000
+    },
+    {
+      "date": "2026-12-28",
+      "type": "DEPOSIT",
+      "amountIdr": 3000000
+    }
+  ],
+  "openingCapital": {
+    "date": "2026-12-01",
+    "amountIdr": 136919
+  }
 }
