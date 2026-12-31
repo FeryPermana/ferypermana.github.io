@@ -141,14 +141,14 @@ function drawFloating(rows,data){
  const en=lang==='en',box=$('capitalChart'),last=rows.at(-1);
  box.replaceChildren();box.hidden=false;
  const el=(tag,txt,parent=box,cls='')=>{const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e};
- el('h2',en?'Portfolio floating P&L (%)':'Floating seluruh portofolio (%)');
+ el('h2','Unrealized P&L');
  const flows=(data.capitalFlows||[]).filter(f=>f.date<=last.date);
  const trend=floatingSeries(rows,flows);
  if(!trend){el('p',en?'No recorded values.':'Belum ada data.');return}
  const line=el('div','');line.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap';
  const final=trend.dots.at(-1);
- const n=el('strong',(final.estimated?'≈ ':'')+fmt(final.value,true),line,cls(final.value));n.style.fontSize='26px';
- el('span',label(last.date.slice(0,7)),line,'muted');
+ const n=el('strong',(final.estimated?'≈ ':'')+fmt(final.value,true),line,cls(final.value));n.style.fontSize='30px';
+ if(Number.isFinite(final.pnl))el('strong',fmtIdr(final.pnl,true),line,cls(final.pnl));
  function node(tag,attrs,text,parent=box){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!=null)e.textContent=text;parent.append(e);return e}
  const svg=node('svg',{viewBox:'0 0 360 197',role:'img','aria-label':box.firstChild.textContent,class:'chart'});
  const txt=(x,y,t,anchor='middle')=>node('text',{x,y,'font-size':9,'text-anchor':anchor,fill:'#a8b6ca'},t,svg);
@@ -158,12 +158,6 @@ function drawFloating(rows,data){
  node('polyline',{points:trend.dots.map(p=>p.x+','+p.y).join(' '),fill:'none',stroke:'#60dcca','stroke-linejoin':'round','stroke-width':2.3},null,svg);
  trend.dots.forEach(d=>node('circle',{cx:d.x,cy:d.y,r:3,fill:d.estimated?'#101b30':'#60dcca',stroke:'#60dcca','stroke-width':1.4},null,svg));
  trend.dates.forEach(d=>txt(d.x,187,d.date.slice(8)+'/'+d.date.slice(5,7)));
- const legend=el('p','',box,'muted');
- el('span',en?'● Floating  ':'● Floating  ',legend).style.color='#60dcca';
- if(trend.events.length)el('span',en?' ┊ Deposit  ':' ┊ Setoran  ',legend).style.color='#facc15';
- if(trend.estimated)el('span',en?' ○ Estimated from cash weight and position return':' ○ Estimasi dari bobot kas dan return posisi',legend);
- el('p',en?'Deposits change the percentage without adding profit.':'Setoran mengubah persentase tanpa menambah laba.',box,'muted');
- if(flows.length){const row=el('div','');row.style.cssText='display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:12px';el('span',en?'Cumulative deposits':'Akumulasi setoran',row,'muted');el('b',fmtIdr(flows.reduce((v,f)=>v+f.amountIdr,0)),row)}
 }
 async function init(){const response=await fetch('./portfolio.json',{cache:'no-store'});if(!response.ok)throw Error('Data unavailable');const data=await response.json();const all=data.snapshots.filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.assets)).sort((a,b)=>(a.date+' '+a.time).localeCompare(b.date+' '+b.time));for(const s of all){
  const cost=s.investedCostBasisIdr,cash=s.investmentCashIdr;
