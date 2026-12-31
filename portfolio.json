@@ -1113,7 +1113,8 @@
     {
       "date": "2026-12-01",
       "type": "DEPOSIT",
-      "amountIdr": 500000
+      "amountIdr": 600000,
+      "cashRetainedIdr": 100000
     },
     {
       "date": "2026-12-28",
@@ -1123,6 +1124,6 @@
   ],
   "openingCapital": {
     "date": "2026-12-01",
-    "amountIdr": 136919
+    "amountIdr": 36919
   }
 }
