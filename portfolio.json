@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "trackingStarted": "2026-12-20",
   "currency": "IDR",
+  "jisdor": {"2026-12-01":18392,"2026-12-28":18458,"2026-12-29":18487,"2026-12-30":18495,"2026-12-31":18491},
   "timezone": "Asia/Jakarta",
   "snapshots": [
     {
