@@ -58,10 +58,45 @@ window.addEventListener('storage',e=>{if(e.key==='preferredLanguage')applyLangua
 applyLanguage(lang);
 
 const fmt=(v,signed=false)=>Number.isFinite(v)?(signed&&v>0?'+':'')+v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'—';
+// JISDOR closes. Use previous published fixing only on observed non-publishing days.
+const rates={"2026-12-01":18392,"2026-12-18":18423,"2026-12-21":18426,"2026-12-22":18440,"2026-12-23":18442,"2026-12-28":18458,"2026-12-29":18487,"2026-12-30":18495,"2026-12-31":18491}
+function fixing(feed,date){
+ const prior={'2026-12-20':'2026-12-18','2026-12-24':'2026-12-23','2026-12-25':'2026-12-23','2026-12-27':'2026-12-23','2027-01-01':'2026-12-31'}
+ const key=prior[date]||date
+ const r=feed.jisdor?.[date]??feed.jisdor?.[key]??rates[key]
+ return Number.isFinite(r)&&r>0?r:null
+}
+// Dollar attribution for the opening positions. Never overwrite the actual IDR book.
+function dollarView(feed,s){
+ const t=getReturn(feed,s,'USD'), fx=t.rate
+ const start=feed.openingCapital?.date||feed.capitalFlows?.[0]?.date
+ const first=fixing(feed,start)
+ const valid=Number.isFinite
+ const mark=v=>fx&&valid(v)?v/fx:null
+ const costRate=a=>a.costFxIdrPerUsd||first
+ const totalCost=s.investedCostBasisIdr
+ const exact=valid(t.net)&&valid(t.value)
+ const w=(s.assets.find(a=>a.symbol==='CASH')?.weightPct??NaN)/100
+ const r=s.investedUnrealizedReturnPct/100
+ const ratio=(1+r)/(1+r*w)
+ const pct=exact?t.pct:first&&fx&&valid(ratio)?100*(ratio*first/fx-1):null
+ const assets=s.assets.map(a=>{
+  const cash=a.symbol==='CASH',basisRate=costRate(a),value=mark(a.valueIdr)
+  const basis=cash?(valid(t.net)&&valid(totalCost)&&first?t.net-totalCost/first:null)
+    :valid(a.valueIdr)&&valid(a.unrealizedPnlIdr)&&basisRate?(a.valueIdr-a.unrealizedPnlIdr)/basisRate:null
+  const pnl=valid(value)&&valid(basis)?value-basis:null
+  const ret=valid(pnl)&&basis>0?100*pnl/basis:
+   !cash&&fx&&basisRate&&valid(a.unrealizedReturnPct)?100*((1+a.unrealizedReturnPct/100)*basisRate/fx-1):null
+  return {...a,avgBuyEstimated:!a.costFxIdrPerUsd||a.avgBuyEstimated,avgBuyPrice:basisRate&&valid(a.avgBuyPrice)?a.avgBuyPrice/basisRate:null,
+   priceIdr:mark(a.priceIdr),valueIdr:value,unrealizedPnlIdr:pnl,unrealizedReturnPct:ret}
+ })
+ return {...s,assets,portfolioValueIdr:mark(s.portfolioValueIdr),investmentCashIdr:mark(s.investmentCashIdr),
+  investedCostBasisIdr:valid(totalCost)&&first?totalCost/first:null,portfolioCostBasisIdr:valid(t.net)?t.net:null,
+  investedUnrealizedPnlIdr:exact?t.pnl:null,portfolioUnrealizedReturnPct:pct}
+}
 // Rates in IDR per USD. A new month requires a verified rate for each flow and valuation.
 function getReturn(feed,s,unit){
- const base={"2026-12-01":18392,"2026-12-28":18458,"2026-12-29":18487,"2026-12-30":18495,"2026-12-31":18491}
- const rate=d=>unit==='IDR'?1:(feed.jisdor?.[d]??base[d])
+ const rate=d=>unit==='IDR'?1:fixing(feed,d)
  const divide=(value,d)=>Number.isFinite(value)&&Number.isFinite(rate(d))&&rate(d)>0?value/rate(d):NaN
  const flows=(feed.capitalFlows||[]).filter(f=>f.date<=s.date)
  const start=feed.openingCapital
@@ -81,7 +116,7 @@ function getReturn(feed,s,unit){
 function moneyText(value,unit,rate,locale,signed=false,avg=false){
  if(!Number.isFinite(value)||!(rate>0))return '—'
  const n=Math.abs(value/rate),usd=unit==='USD'
- const digits=usd?(avg&&n<1?4:2):0
+ const digits=usd?(avg&&n<1||n>0&&n<0.01?4:2):0
  const prefix=value<0?'−':signed&&value>0?'+':''
  return prefix+(usd?'$':'Rp')+n.toLocaleString(locale,{minimumFractionDigits:digits,maximumFractionDigits:digits})
 }
@@ -90,13 +125,14 @@ try{if(localStorage.getItem('wolf.currency')==='USD')unit='USD'}catch{}
 const fmtIdr=(v,signed=false)=>moneyText(v,unit,fx,locale,signed)
 function renderReturn(data,s){
  const t=getReturn(data,s,unit)
- fx=t.rate
+ fx=1
  $('units').setAttribute('aria-label',lang==='en'?'Currency':'Mata uang')
  for(const b of $('units').children)b.setAttribute('aria-pressed',String(b.textContent===unit))
  $('totalAmount').textContent=moneyText(t.pnl,unit,1,locale,true)
  $('totalPct').textContent=fmt(t.pct,true)
  $('totalResult').className=cls(t.pnl)
- $('fxRate').textContent=unit==='IDR'?'':fx?'JISDOR · $1 = Rp'+fx.toLocaleString(locale):(lang==='en'?'Rate unavailable':'Kurs belum tersedia')
+ $('fxRate').textContent=unit==='IDR'?'':t.rate?'JISDOR · $1 = Rp'+t.rate.toLocaleString(locale):(lang==='en'?'Rate unavailable':'Kurs belum tersedia')
+ document.querySelector('[data-copy="avg"]').title=unit==='USD'?(lang==='en'?'Estimated using opening capital FX':'Estimasi memakai kurs modal awal'):''
  document.querySelector('[data-copy="avg"]').textContent=(lang==='en'?'Avg. buy price':'AVG beli')+' ('+unit+')'
 }
 for(const b of $('units').children)b.onclick=()=>{unit=b.textContent;try{localStorage.setItem('wolf.currency',unit)}catch{}refreshLanguage()}
@@ -118,7 +154,7 @@ const color=(a,i)=>colors[a.symbol]||palette[i%palette.length];
 const label=m=>new Date(m+'-01T00:00:00Z').toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'});
 function td(row,value,cls){const cell=row.insertCell();cell.textContent=value;if(cls)cell.className=cls;return cell}
 function setMetric(id,v,signed){const e=$(id);e.textContent=fmt(v,signed);e.className=signed&&Number.isFinite(v)?v<0?'down':v>0?'up':'':''}
-const fmtPP=v=>Number.isFinite(v)?(v>0?'+':'')+v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+' pp':'—';
+const fmtPP=v=>Number.isFinite(v)?(v>0?'+':'')+v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:unit==='USD'&&Math.abs(v)<.01?3:2})+' pp':'—';
 const fmtPrice=a=>{if(!Number.isFinite(a.avgBuyPrice)||a.avgBuyPrice<=0||a.avgBuyCurrency!=='IDR')return '—';if(unit==='USD')return (a.avgBuyEstimated&&fx?'≈':'')+moneyText(a.avgBuyPrice,unit,fx,locale,false,true);const v=a.avgBuyPrice,p=a.avgBuyEstimated?'≈Rp':'Rp';return v>=1e9?p+(v/1e9).toLocaleString(locale,{maximumFractionDigits:2})+(lang==='en'?' bn':' M'):v>=1e6?p+(v/1e6).toLocaleString(locale,{maximumFractionDigits:2})+(lang==='en'?' m':' jt'):p+v.toLocaleString(locale,{maximumFractionDigits:2})};
 const cls=v=>Number.isFinite(v)?v<0?'down':v>0?'up':'':'';
 const strategyDefaults={value:true,growth:true,contrarian:true,swing:false};
@@ -151,14 +187,14 @@ function renderDaily(baselines,s,month){
  const b=bs.at(-1),target=$('dailyAssets'),metric=$('dailyDelta');target.replaceChildren();metric.className='';
  $('dailyAssets').closest('.scroll').hidden=!b;if(!b){metric.textContent='—';return}
  const after=(s.date+' '+(s.time||''))>=(b.date+' 06:00');
- const delta=(current,base)=>Number.isFinite(current)&&Number.isFinite(base)?Math.round((current-base)*100)/100:null;
+ const delta=(current,base)=>Number.isFinite(current)&&Number.isFinite(base)?(current-base):null;
  const total=after?delta(s.portfolioUnrealizedReturnPct,b.portfolioUnrealizedReturnPct):Number.isFinite(b.portfolioUnrealizedReturnPct)?0:null;
- metric.textContent=fmtPP(total);if(after&&Number.isFinite(s.investedUnrealizedPnlIdr)&&Number.isFinite(b.investedUnrealizedPnlIdr))metric.textContent=fmtIdr(Math.round(s.investedUnrealizedPnlIdr-b.investedUnrealizedPnlIdr),true)+' · '+fmtPP(total);metric.className=cls(total);
+ metric.textContent=fmtPP(total);if(after&&Number.isFinite(s.investedUnrealizedPnlIdr)&&Number.isFinite(b.investedUnrealizedPnlIdr))metric.textContent=fmtIdr((s.investedUnrealizedPnlIdr-b.investedUnrealizedPnlIdr),true)+' · '+fmtPP(total);metric.className=cls(total);
  const lookup=new Map((b.assets||[]).map(a=>[a.symbol,a.unrealizedReturnPct]));
- const current=new Map(s.assets.filter(a=>a.category!=='Cash').map(a=>[a.symbol,a.unrealizedReturnPct]));
+ const current=new Map(s.assets.filter(a=>a.category!=='Cash'||unit==='USD').map(a=>[a.symbol,a.unrealizedReturnPct]));
  for(const symbol of new Set([...lookup.keys(),...current.keys()])){
   const base=lookup.get(symbol),v=after?delta(current.get(symbol),base):Number.isFinite(base)?0:null,row=target.insertRow();
-  td(row,symbol);td(row,fmt(base,true));td(row,fmtPP(v),cls(v));
+  td(row,symbol==='CASH'&&lang==='id'?'KAS':symbol);td(row,fmt(base,true));td(row,fmtPP(v),cls(v));
  }
 }
 function floatingSeries(rows,flows){
@@ -170,7 +206,7 @@ function floatingSeries(rows,flows){
   // Older records only store invested return and the market-value weight of cash.
   const w=(s.assets.find(a=>a.symbol==='CASH')?.weightPct??NaN)/100,r=s.investedUnrealizedReturnPct/100
   const estimated=basis===null||!Number.isFinite(pnl)
-  const value=estimated?(Number.isFinite(s.investedUnrealizedReturnPct)&&w>=0&&w<=1&&1+r*w>0?100*r*(1-w)/(1+r*w):NaN):(basis>0?100*pnl/basis:NaN)
+  const value=unit==='USD'?(s.portfolioUnrealizedReturnPct??NaN):estimated?(Number.isFinite(s.investedUnrealizedReturnPct)&&w>=0&&w<=1&&1+r*w>0?100*r*(1-w)/(1+r*w):NaN):(basis>0?100*pnl/basis:NaN)
   return Number.isFinite(value)?[{date:s.date,pnl,estimated,value}]:[]
  })
  if(!points.length)return null
@@ -193,7 +229,7 @@ function drawFloating(rows,data){
  const el=(tag,txt,parent=box,cls='')=>{const e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e};
  el('h2',en?'Unrealized P&L':'Laba/Rugi Belum Terealisasi');
  const flows=(data.capitalFlows||[]).filter(f=>f.date<=last.date);
- const trend=floatingSeries(rows,flows);
+ const trend=unit==='USD'&&!Number.isFinite(last.portfolioUnrealizedReturnPct)?null:floatingSeries(rows,flows);
  if(!trend){el('p',en?'No recorded values.':'Belum ada data.');return}
  const line=el('div','');line.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap';
  const final=trend.dots.at(-1);
@@ -218,7 +254,13 @@ for(const b of data.dailyFloatingBaselines||[]){
  const src=all.find(v=>v.date===b.sourceDate&&v.time===b.sourceTime);
  b.portfolioUnrealizedReturnPct??=src?.portfolioUnrealizedReturnPct??null;
 }
-if(!all.length)throw Error('No snapshots');const hasMonthlyValue=all.some(s=>Number.isFinite(s.portfolioValueIdr));$('monthlyValueHead').hidden=!hasMonthlyValue;const hasMonthlyTwr=all.some(s=>Number.isFinite(s.monthlyTwrPct));$('monthlyTwrHead').hidden=!hasMonthlyTwr;const months=[...new Set(all.map(s=>s.date.slice(0,7)))].reverse();function renderMonths(){const selected=$('month').value;$('month').replaceChildren();$('months').replaceChildren();months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=label(m);$('month').append(o);const rows=all.filter(s=>s.date.startsWith(m));const last=rows.at(-1),r=$('months').insertRow();fx=getReturn(data,last,unit).rate;td(r,label(m));if(hasMonthlyValue)td(r,fmtIdr(last.portfolioValueIdr));addNominal(td(r,fmt(last.portfolioUnrealizedReturnPct,true),last.portfolioUnrealizedReturnPct<0?'down':'up'),last.investedUnrealizedPnlIdr,true);if(hasMonthlyTwr)td(r,fmt(last.monthlyTwrPct,true))});if(months.includes(selected))$('month').value=selected;}function render(){const rows=all.filter(s=>s.date.startsWith($('month').value)),s=rows.at(-1);$('asof').textContent=(lang==='en'?'Updated ':'Diperbarui ')+dateLabel(s.date)+' · '+s.time+' WIB';renderReturn(data,s);renderAmounts(s);$('costBasis').textContent=moneyText(getReturn(data,s,unit).net,unit,1,locale);renderCash(s);setMetric('twr',s.timeWeightedReturnPct,true);$('twrMetric').hidden=!Number.isFinite(s.timeWeightedReturnPct);$('assets').replaceChildren();let offset=0;const stops=[];s.assets.forEach((a,i)=>{const c=color(a,i),r=$('assets').insertRow(),name=td(r,a.category==='Cash'?(lang==='en'?'CASH':'KAS'):a.symbol),dot=document.createElement('span');dot.className='dot';dot.style.background=c;name.prepend(dot);addNominal(td(r,fmt(a.weightPct)),a.valueIdr);const avg=td(r,fmtPrice(a));if(Number.isFinite(a.avgBuyPrice)&&a.avgBuyPrice>0){avg.title=(a.avgBuyEstimated?(lang==='en'?'Estimated · ':'Estimasi · '):'')+moneyText(a.avgBuyPrice,unit,fx,locale,false,true)+' / '+(a.avgBuyUnit==='share'?(lang==='en'?'share':'lembar'):a.avgBuyUnit||'unit');}if(a.avgDownConfirmed===true&&Number.isFinite(a.previousAvgBuyPrice)&&Number.isFinite(a.avgBuyPrice)&&a.avgBuyPrice<a.previousAvgBuyPrice){const tag=document.createElement('span');tag.className='avg-note';tag.textContent=(lang==='en'?'Avg. cost reduced ':'AVG turun ')+fmt((a.avgBuyPrice/a.previousAvgBuyPrice-1)*100,true);avg.append(tag)}addNominal(td(r,a.category==='Cash'?'—':fmt(a.unrealizedReturnPct,true),a.unrealizedReturnPct<0?'down':a.unrealizedReturnPct>0?'up':''),a.unrealizedPnlIdr,true);stops.push(c+' '+offset+'% '+(offset+a.weightPct)+'%');offset+=a.weightPct});$('donut').style.background='conic-gradient('+stops.join(',')+')';drawFloating(rows,data);renderDaily(data.dailyFloatingBaselines,s,$('month').value);renderEvents(data,s,$('month').value);renderStrategies(data,s)}$('month').addEventListener('change',render);refreshLanguage=()=>{renderMonths();render()};refreshLanguage();$('status').hidden=true;$('dashboard').hidden=false}
+const dollarRows=all.map(s=>dollarView(data,s));
+const dollarBaselines=data.dailyFloatingBaselines.map(b=>{
+ const v=dollarRows.find(a=>a.date===b.sourceDate&&a.time===b.sourceTime)
+ return {...b,assets:v?.assets||[],investedUnrealizedPnlIdr:v?.investedUnrealizedPnlIdr,portfolioUnrealizedReturnPct:v?.portfolioUnrealizedReturnPct}
+})
+const view=()=>unit==='USD'?dollarRows:all;
+if(!all.length)throw Error('No snapshots');const hasMonthlyValue=all.some(s=>Number.isFinite(s.portfolioValueIdr));$('monthlyValueHead').hidden=!hasMonthlyValue;const hasMonthlyTwr=all.some(s=>Number.isFinite(s.monthlyTwrPct));$('monthlyTwrHead').hidden=!hasMonthlyTwr;const months=[...new Set(all.map(s=>s.date.slice(0,7)))].reverse();function renderMonths(){const selected=$('month').value;$('month').replaceChildren();$('months').replaceChildren();months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=label(m);$('month').append(o);const rows=view().filter(s=>s.date.startsWith(m));const last=rows.at(-1),r=$('months').insertRow();fx=1;td(r,label(m));if(hasMonthlyValue)td(r,fmtIdr(last.portfolioValueIdr));addNominal(td(r,fmt(last.portfolioUnrealizedReturnPct,true),last.portfolioUnrealizedReturnPct<0?'down':'up'),last.investedUnrealizedPnlIdr,true);if(hasMonthlyTwr)td(r,fmt(last.monthlyTwrPct,true))});if(months.includes(selected))$('month').value=selected;}function render(){const rows=view().filter(s=>s.date.startsWith($('month').value)),s=rows.at(-1);$('asof').textContent=(lang==='en'?'Updated ':'Diperbarui ')+dateLabel(s.date)+' · '+s.time+' WIB';const raw=all.find(a=>a.date===s.date&&a.time===s.time);renderReturn(data,raw);renderAmounts(s);$('costBasis').textContent=moneyText(getReturn(data,raw,unit).net,unit,1,locale);renderCash(s);setMetric('twr',s.timeWeightedReturnPct,true);$('twrMetric').hidden=!Number.isFinite(s.timeWeightedReturnPct);$('assets').replaceChildren();let offset=0;const stops=[];s.assets.forEach((a,i)=>{const c=color(a,i),r=$('assets').insertRow(),name=td(r,a.category==='Cash'?(lang==='en'?'CASH':'KAS'):a.symbol),dot=document.createElement('span');dot.className='dot';dot.style.background=c;name.prepend(dot);addNominal(td(r,fmt(a.weightPct)),a.valueIdr);const avg=td(r,fmtPrice(a));if(Number.isFinite(a.avgBuyPrice)&&a.avgBuyPrice>0){avg.title=(a.avgBuyEstimated?(lang==='en'?'Estimated · ':'Estimasi · '):'')+moneyText(a.avgBuyPrice,unit,fx,locale,false,true)+' / '+(a.avgBuyUnit==='share'?(lang==='en'?'share':'lembar'):a.avgBuyUnit||'unit');}if(a.avgDownConfirmed===true&&Number.isFinite(a.previousAvgBuyPrice)&&Number.isFinite(a.avgBuyPrice)&&a.avgBuyPrice<a.previousAvgBuyPrice){const tag=document.createElement('span');tag.className='avg-note';tag.textContent=(lang==='en'?'Avg. cost reduced ':'AVG turun ')+fmt((a.avgBuyPrice/a.previousAvgBuyPrice-1)*100,true);avg.append(tag)}addNominal(td(r,fmt(a.unrealizedReturnPct,true),a.unrealizedReturnPct<0?'down':a.unrealizedReturnPct>0?'up':''),a.unrealizedPnlIdr,true);stops.push(c+' '+offset+'% '+(offset+a.weightPct)+'%');offset+=a.weightPct});$('donut').style.background='conic-gradient('+stops.join(',')+')';drawFloating(rows,data);renderDaily(unit==='USD'?dollarBaselines:data.dailyFloatingBaselines,s,$('month').value);renderEvents(data,s,$('month').value);renderStrategies(data,s)}$('month').addEventListener('change',render);refreshLanguage=()=>{renderMonths();render()};refreshLanguage();$('status').hidden=true;$('dashboard').hidden=false}
 init().catch(()=>{loadFailed=true;applyLanguage(lang)});
 </script><script>
 if(document.body.classList.contains('embedded')){
