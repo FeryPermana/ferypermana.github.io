@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "trackingStarted": "2026-12-20",
   "currency": "IDR",
-  "jisdor": {"2026-12-01":18392,"2026-12-18":18423,"2026-12-21":18426,"2026-12-22":18440,"2026-12-23":18442,"2026-12-28":18458,"2026-12-29":18487,"2026-12-30":18495,"2026-12-31":18491},
+  "jisdor": {"2026-12-01":18392,"2026-12-18":18423,"2026-12-21":18426,"2026-12-22":18440,"2026-12-23":18442,"2026-12-28":18458,"2026-12-29":18487,"2026-12-30":18495,"2026-12-31":18491,"2027-01-02":18491},
   "timezone": "Asia/Jakarta",
   "snapshots": [
     {
@@ -861,6 +861,92 @@
       "goldPriceSource": "Harga acuan pemilik per gram, belum dikonfirmasi sebagai harga jual kembali",
       "portfolioUnrealizedReturnPct": -0.8859146986776445,
       "portfolioCostBasisIdr": 3636919
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:02",
+      "investedUnrealizedReturnPct": -7.52,
+      "timeWeightedReturnPct": null,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "category": "Stock",
+          "weightPct": 8.8131,
+          "unrealizedReturnPct": -5.38,
+          "avgBuyPrice": 1115,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share",
+          "valueIdr": 316500,
+          "unrealizedPnlIdr": -18000,
+          "priceIdr": 1055
+        },
+        {
+          "symbol": "CLEO",
+          "category": "Stock",
+          "weightPct": 0.9746,
+          "unrealizedReturnPct": -0.57,
+          "avgBuyPrice": 352,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "share",
+          "valueIdr": 35000,
+          "unrealizedPnlIdr": -200,
+          "priceIdr": 350
+        },
+        {
+          "symbol": "BTC",
+          "category": "Crypto",
+          "weightPct": 2.8181,
+          "unrealizedReturnPct": 1.21,
+          "avgBuyPrice": 867299853,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "BTC",
+          "avgBuyEstimated": true,
+          "valueIdr": 101205,
+          "unrealizedPnlIdr": 1213,
+          "priceIdr": null
+        },
+        {
+          "symbol": "GOLD",
+          "category": "Gold",
+          "weightPct": 3.024,
+          "unrealizedReturnPct": -20.9,
+          "avgBuyPrice": 2745744,
+          "avgBuyCurrency": "IDR",
+          "avgBuyUnit": "gram",
+          "avgBuyEstimated": true,
+          "valueIdr": 108600,
+          "unrealizedPnlIdr": -28687,
+          "priceIdr": 2172000
+        },
+        {
+          "symbol": "CASH",
+          "category": "Cash",
+          "weightPct": 84.3702,
+          "unrealizedReturnPct": null,
+          "valueIdr": 3029940,
+          "unrealizedPnlIdr": null,
+          "priceIdr": null
+        }
+      ],
+      "sourceTimes": {
+        "stocks": "2027-01-02 15:02",
+        "BRIS": "2027-01-02 15:02",
+        "CLEO": "2027-01-02 15:02",
+        "crypto": "15:01",
+        "gold": "2027-01-02 15:02",
+        "goldAppReportedLastUpdated": "2026-12-25 12:50 WIB",
+        "cash": "2026-12-28 10:00–10:07 WIB + 2026-12-30 20:49 WIB",
+        "jisdor": "2026-12-31"
+      },
+      "portfolioValueIdr": 3591245,
+      "investedCostBasisIdr": 606979,
+      "investedUnrealizedPnlIdr": -45674,
+      "investmentCashIdr": 3029940,
+      "carriedCashDate": "2026-12-28",
+      "goldPriceSource": "Harga jual per gram pada layar 2 Januari, sesuai nilai kartu 25 Desember",
+      "portfolioUnrealizedReturnPct": -1.2558432013470742,
+      "portfolioCostBasisIdr": 3636919,
+      "cryptoValueEstimated": true
     }
   ],
   "dailyFloatingBaselines": [
@@ -1102,6 +1188,32 @@
         {
           "symbol": "BTC",
           "unrealizedReturnPct": 4.04
+        },
+        {
+          "symbol": "GOLD",
+          "unrealizedReturnPct": -15.98
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "sourceDate": "2026-12-31",
+      "sourceTime": "17:07",
+      "investedUnrealizedReturnPct": -5.31,
+      "investedUnrealizedPnlIdr": -32220,
+      "portfolioUnrealizedReturnPct": -0.8859146986776445,
+      "assets": [
+        {
+          "symbol": "BRIS",
+          "unrealizedReturnPct": -5.38
+        },
+        {
+          "symbol": "CLEO",
+          "unrealizedReturnPct": -0.57
+        },
+        {
+          "symbol": "BTC",
+          "unrealizedReturnPct": 7.91
         },
         {
           "symbol": "GOLD",
